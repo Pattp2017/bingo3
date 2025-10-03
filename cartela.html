@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bingo de Perguntas — Cartela 3x3</title>
+  <meta name="description" content="Monte sua cartela 3x3 escolhendo 9 respostas do banco.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="container">
+  <h1>Bingo de Perguntas — Cartela 3x3</h1>
+  <p class="tagline">Escolha 9 respostas em sequência para montar sua cartela. Depois imprima ou jogue no navegador.</p>
+</header>
+
+<main class="container">
+  <section class="cartela-config">
+    <div class="row">
+      <label for="aluno">Nome do aluno:</label>
+      <input id="aluno" placeholder="Seu nome…" maxlength="60">
+      <label for="selectBanco">Banco:</label>
+      <select id="selectBanco">
+        <option value="ti">TI (Front/Back/Sec)</option>
+        <option value="custom">Personalizado…</option>
+      </select>
+      <button id="btnEditar" class="ghost">Editar banco</button>
+    </div>
+    <div class="row wrap">
+      <button id="btnSortear9" class="secondary">SORTEAR 9</button>
+      <button id="btnLimpar" class="ghost">Limpar</button>
+      <button id="btnImprimir" class="ghost">Imprimir</button>
+      <button id="btnTema" class="ghost">🌙</button>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="cell" data-i="0" contenteditable="true" aria-label="Espaço 1"></div>
+    <div class="cell" data-i="1" contenteditable="true" aria-label="Espaço 2"></div>
+    <div class="cell" data-i="2" contenteditable="true" aria-label="Espaço 3"></div>
+    <div class="cell" data-i="3" contenteditable="true" aria-label="Espaço 4"></div>
+    <div class="cell" data-i="4" contenteditable="true" aria-label="Espaço 5"></div>
+    <div class="cell" data-i="5" contenteditable="true" aria-label="Espaço 6"></div>
+    <div class="cell" data-i="6" contenteditable="true" aria-label="Espaço 7"></div>
+    <div class="cell" data-i="7" contenteditable="true" aria-label="Espaço 8"></div>
+    <div class="cell" data-i="8" contenteditable="true" aria-label="Espaço 9"></div>
+  </section>
+
+  <section class="pool-area">
+    <h2>Banco de respostas (clique para inserir):</h2>
+    <div class="pool big" id="pool"></div>
+  </section>
+</main>
+
+<script src="assets/js/banco-ti.js"></script>
+<script src="assets/js/cartela.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BINGO</title>
+  <meta name="description" content="Bingo onde o professor canta perguntas e os alunos marcam respostas em cartelas 3x3.">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="container titulo">
+  <h1>BINGO</h1>
+  <!--<p class="tagline">Cante as perguntas. As respostas são palavras ou expressões (ex.: siglas).</p>-->
+</header>
+
+<main class="container">
+  <section class="controls">
+    <div class="row wrap">
+      <button id="btnPrev" class="ghost">◀ Anterior</button>
+      <button id="btnNext" class="primary">Próxima ▶</button>
+      <button id="btnReveal" class="secondary">Revelar resposta</button>
+      <button id="btnShuffle" class="ghost">Embaralhar</button>
+      <button id="btnFullscreen" class="ghost">Tela cheia</button>
+
+      <!-- bloco do banco reposicionado -->
+      <div class="banco-wrap">
+        <label for="selectBanco">Banco:</label>
+        <select id="selectBanco" aria-label="Selecionar banco de perguntas">
+          <option value="ti">TI (Front/Back/Sec)</option>
+          <option value="custom">Personalizado…</option>
+        </select>
+        <button id="btnEditar" class="ghost">Editar banco</button>
+      </div>
+
+      <button id="btnTema" class="ghost">🌙</button>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div class="pergunta" id="pergunta" aria-live="polite">
+      Clique no botão Próxima para começar
+    </div>
+    <div class="resposta" id="resposta" aria-live="polite" aria-hidden="true"></div>
+    <div class="progresso" id="progresso">0 / 0</div>
+    <aside class="pool" id="pool" title="Lista de todas as respostas (referência para os alunos)"></aside>
+  </section>
+
+  <section class="rodape-acao">
+    <a class="link" href="cartela.html">➜ Ir para a Cartela 3x3 (para alunos)</a>
+    <small class="muted">Dica: projete esta tela no telão; a lista de respostas ocupa toda a área abaixo.</small>
+  </section>
+</main>
+
+<script src="assets/js/banco-ti.js"></script>
+<script src="assets/js/mostrador.js?v=150"></script>
+</body>
+</html>

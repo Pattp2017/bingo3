@@ -1,0 +1,151 @@
+/* Tema base */
+:root{
+  --bg: #0f172a;
+  --bg-card: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --line: #334155;
+  --accent: #38bdf8;
+  --primary: #22c55e;
+}
+.light{
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --line: #cbd5e1;
+  --accent: #0ea5e9;
+  --primary: #16a34a;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial;
+  background: var(--bg); color: var(--text);
+}
+
+.container{ width:min(1100px, 92%); margin-inline:auto; }
+header{ padding:12px 0 8px } /* diminui espaço do topo */
+h1{ margin:0 0 6px; font-size: clamp(1.8rem,2.6vw,2.6rem); }
+.tagline{ color:var(--muted); margin:0 0 14px; }
+
+/* Centralizar título */
+header.titulo h1 {
+  text-align: center;
+  font-size: clamp(2rem, 3vw, 3rem);
+  margin-top: 6px;
+}
+
+/* Controles */
+.controls, .cartela-config{
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+.row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+
+label{ font-weight:600 }
+select, input, button{
+  background: transparent; color: var(--text);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:10px; padding:10px 12px; font-weight:600;
+}
+button{ cursor:pointer }
+button.primary{ background:var(--primary); color:#fff; border-color:transparent }
+button.secondary{ background:var(--accent); color:#00121a; border-color:transparent }
+button.ghost{ background:transparent }
+select option{ background: var(--bg-card); color:var(--text) }
+
+/* Reposicionar bloco do banco */
+.banco-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto; /* empurra para direita */
+}
+.banco-wrap label { font-weight: 600; }
+.banco-wrap select,
+.banco-wrap button {
+  font-size: 0.9rem;
+  padding: 6px 10px;
+}
+
+/* === LAYOUT MOSTRADOR === */
+.stage {
+  display: grid;
+  grid-template-rows: 1fr 0.7fr auto; /* Pergunta em cima, resposta embaixo */
+  gap: 12px;
+}
+.pergunta{
+  background: var(--bg-card);
+  border:2px solid var(--accent);
+  border-radius:14px; padding:22px;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight:900; letter-spacing:.02em; text-align:center;
+  display:flex; align-items:center; justify-content:center;
+  min-height: 90px;
+}
+.resposta{
+  background: rgba(56,189,248,.12);
+  border: 1px dashed var(--accent);
+  border-radius: 12px; padding: 14px;
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  text-align: center; font-weight:800;
+  min-height: 64px; 
+  display:flex; align-items:center; justify-content:center;
+  visibility: hidden; /* reserva espaço */
+}
+.resposta.show{ visibility: visible; }
+
+.progresso{ align-self:start; color:var(--muted); font-weight:700 }
+
+/* Pool */
+.pool{
+  width:100%;
+  min-height:36vh;
+  display:flex; flex-wrap:wrap;
+  gap:16px 18px;
+  justify-content:space-evenly;
+  align-content:start;
+  padding:18px;
+  background: rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:12px;
+}
+.pool .chip{
+  font-size:1.35rem; padding:12px 20px;
+  border-radius:999px; border:1px solid rgba(255,255,255,.20);
+  background:rgba(255,255,255,.06); font-weight:800; line-height:1.1;
+  flex:0 1 auto;
+}
+.pool .chip.muted{
+  background: rgba(255,255,255,.06);
+  border-color: rgba(255,255,255,.12);
+  color: var(--muted);
+  opacity: .7;
+}
+.pool .chip.active{
+  background: var(--accent);
+  color: #00121a;
+  border-color: transparent;
+  box-shadow: 0 0 0 2px rgba(56,189,248,.25);
+  transform: scale(1.02);
+}
+
+@media (max-height: 700px){
+  .pool{ min-height:28vh }
+  .pool .chip{ font-size:1.2rem; padding:10px 16px }
+}
+
+/* Cartela */
+.grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; margin-top:12px }
+.cell{ min-height:90px; background:var(--bg-card); border:1px dashed var(--line); border-radius:10px; padding:10px; text-align:center; font-weight:900; font-size:1.3rem }
+.cell:focus{ outline:2px solid var(--accent) }
+
+.link{ color: var(--accent); text-decoration:none; font-weight:700 }
+.link:hover{ text-decoration:underline }
+
+.muted{ color:var(--muted) }
